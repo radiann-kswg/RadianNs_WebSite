@@ -25,7 +25,6 @@ Vue.createApp({})
 					<li><a href="https://github.com/radiann-kswg">GitHub</a></li>
 					<li><a href="https://unityroom.com/users/radiann_kswg">unityroom</a></li>
 					<li><a href="https://www.pixiv.net/users/44375569/">pixiv</a></li>
-					<li><a href="https://radiann-kswg.fanbox.cc/">pixivFANBOX</a></li>
 					<li><a href="https://radiann-kswg.booth.pm/">BOOTH</a></li>
 					<li><a href="https://line.me/S/shop/sticker/author/4775486/ja">LINEスタンプ / LINE Stickers</a></li>
 				</ul>
