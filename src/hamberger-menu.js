@@ -16,7 +16,7 @@ Vue.createApp({})
 			<nav id="site-links" class="menu" aria-label="リンク一覧" v-show="ActiveBtn" @keydown.esc="closeMenu">
 				<ul>
 					<li><a href="/index.html">サイトトップ / Site Top</a></li>
-					<!-- <li><a href="/tech/index.html">技術ポートフォリオ / Tech Portfolio</a></li> -->
+					<li><a href="http://lustrous-tech.radiann6631.net/">技術情報 / Tech Info</a></li>
 					<li><a href="https://database.numbertales-radiann.net/">一次創作データベース/My Creation Databases</a></li>
 					<li><a href="https://numbertales-radiann.com/">ナンバーテールズ公式サイト/NumberTales Official</a></li>
 					<li><a href="https://fateline-investigator78.com/">運命線探偵78公式サイト/FateLine Investigator 78 Official</a></li>
