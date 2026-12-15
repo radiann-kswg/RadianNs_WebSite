@@ -98,9 +98,6 @@ h1.h1-noimg {
 .official-links a {
   text-decoration: none;
 }
-.official-links a:first-child {
-  grid-column: 1/-1;
-}
 .official-links h2.h2-a-link {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
