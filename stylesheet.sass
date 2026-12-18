@@ -1734,3 +1734,388 @@ code
 	border: 1px solid $border-gray
 	border-radius: 4px
 	color: $secondary-navy
+
+// ==== トップページ（ビジュアルメイン案 / 2026-12） ====
+// 一枚ページの各セクションに番号と英字見出しを振り、全画面ヒーローで作品の絵を前面に出す。
+// 動かすのは transform / opacity だけ。装飾レイヤーは .hero の overflow: hidden の内側に閉じ込める。
+$ease-out: cubic-bezier(0.23, 1, 0.32, 1)
+
+html:has(body.site-top)
+	scroll-padding-top: 72px
+	@media (prefers-reduced-motion: no-preference)
+		scroll-behavior: smooth
+
+body.site-top
+	overflow-x: clip
+
+// --- 全画面ヒーロー ---
+.hero
+	position: relative
+	display: grid
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr)
+	align-items: center
+	gap: clamp(24px, 4vw, 64px)
+	min-height: calc(100svh - 66px)
+	padding: clamp(32px, 6vw, 80px) clamp(20px, 6vw, 96px)
+	overflow: hidden
+	background: linear-gradient(115deg, rgba($pure-white, 0.94) 0 44%, rgba($pure-white, 0.5) 44% 100%)
+	border-bottom: 1px solid $border-gray
+	@media screen and (min-width: $responsive-midiumsize + 1)
+		padding-right: calc(clamp(20px, 6vw, 96px) + 56px)
+	@media screen and (max-width:$responsive-midiumsize)
+		grid-template-columns: minmax(0, 1fr)
+		min-height: auto
+		padding: 24px 20px 40px
+		gap: 28px
+
+.hero__visual
+	position: relative
+	grid-row: 1
+	grid-column: 2
+	aspect-ratio: 4 / 3
+	isolation: isolate
+	@media screen and (max-width:$responsive-midiumsize)
+		grid-row: auto
+		grid-column: auto
+
+.hero__numeral
+	position: absolute
+	right: -4%
+	bottom: -14%
+	z-index: -1
+	font-family: $mono
+	font-weight: 700
+	font-size: clamp(7rem, 22vw, 19rem)
+	line-height: 1
+	letter-spacing: -0.04em
+	color: transparent
+	-webkit-text-stroke: 1.5px rgba($accent-blue, 0.28)
+	user-select: none
+
+.hero__layer
+	position: absolute
+	display: block
+	overflow: hidden
+	background: $pure-white
+	border: 1px solid $border-gray
+	border-radius: 4px
+	box-shadow: 0 12px 32px rgba($primary-navy, 0.12)
+	img
+		display: block
+		width: 100%
+		height: 100%
+		margin: 0
+		object-fit: cover
+
+.hero__layer--back
+	inset: 0 40% 56% 0
+	rotate: -4deg
+	@media screen and (max-width:$responsive-smallsize)
+		display: none
+
+.hero__layer--mid
+	inset: 58% 0 0 46%
+	rotate: 3deg
+	@media screen and (max-width:$responsive-smallsize)
+		display: none
+
+.hero__layer--front
+	inset: 10% 8% 8% 10%
+	z-index: 1
+	img
+		object-position: 30% 40%
+	@media screen and (max-width:$responsive-smallsize)
+		inset: 0
+
+@media (prefers-reduced-motion: no-preference)
+	.hero__layer
+		animation: hero-layer-in 900ms $ease-out both
+	.hero__layer--front
+		animation-delay: 60ms
+	.hero__layer--mid
+		animation-delay: 160ms
+
+@keyframes hero-layer-in
+	from
+		opacity: 0
+		translate: 0 16px
+
+.hero__copy
+	position: relative
+	grid-row: 1
+	grid-column: 1
+	z-index: 2
+	min-width: 0
+	@media screen and (max-width:$responsive-midiumsize)
+		grid-row: auto
+		grid-column: auto
+
+.hero__eyebrow
+	display: flex
+	align-items: center
+	gap: 12px
+	margin: 0 0 16px
+	font-family: $mono
+	font-size: 0.85rem
+	letter-spacing: 0.14em
+	text-transform: uppercase
+	color: $accent-blue
+	&::before
+		content: ""
+		width: 28px
+		height: 1px
+		background: $accent-blue
+
+.hero h1
+	text-align: left
+	padding: 0 0 18px
+	margin: 0 0 20px
+	font-size: clamp(1.6rem, 3.6vw, 3rem)
+	line-height: 1.3
+	word-break: keep-all
+	overflow-wrap: anywhere
+	&::after
+		left: 0
+		bottom: 0
+		transform: none
+		width: 72px
+		height: 3px
+
+.hero__lead
+	max-width: 34em
+	margin: 0 0 28px
+	font-size: clamp(0.95rem, 1.6vw, 1.05rem)
+	line-height: 1.9
+	color: $medium-gray
+
+.hero__actions
+	display: flex
+	flex-wrap: wrap
+	gap: 12px
+	margin: 0
+
+.hero__action
+	display: inline-flex
+	align-items: center
+	min-height: 48px
+	padding: 0 22px
+	border: 1px solid $accent-blue
+	border-radius: 4px
+	background: $pure-white
+	color: $accent-blue
+	font-size: 1rem
+	font-weight: 600
+	text-decoration: none
+	transition: background-color 160ms $ease-out, color 160ms $ease-out, transform 160ms $ease-out
+	&:active
+		transform: scale(0.98)
+	@media (hover: hover) and (pointer: fine)
+		&:hover
+			background: rgba($accent-blue, 0.08)
+	&--primary
+		background: $accent-blue
+		color: $pure-white
+		@media (hover: hover) and (pointer: fine)
+			&:hover
+				background: $light-blue
+				border-color: $light-blue
+
+.hero__index
+	position: absolute
+	left: clamp(20px, 6vw, 96px)
+	bottom: 20px
+	margin: 0
+	font-family: $mono
+	font-size: 0.8rem
+	letter-spacing: 0.2em
+	color: $medium-gray
+	span
+		color: $accent-blue
+	@media screen and (max-width:$responsive-midiumsize)
+		display: none
+
+// --- セクション見出し（番号 + 英字大文字 + 日本語の小見出し） ---
+.site-section
+	padding: clamp(48px, 8vw, 96px) 0 0
+
+.section-head
+	position: relative
+	display: grid
+	grid-template-columns: auto minmax(0, 1fr)
+	align-items: end
+	column-gap: clamp(12px, 2vw, 24px)
+	width: min(90%, 1000px)
+	margin: 0 auto clamp(24px, 4vw, 40px)
+	padding-bottom: 14px
+	border-bottom: 1px solid $border-gray
+	&::after
+		content: ""
+		position: absolute
+		left: 0
+		bottom: -2px
+		width: 72px
+		height: 3px
+		background: $accent-blue
+	.contact-container &
+		width: 100%
+
+.section-head__num
+	grid-row: 1 / span 2
+	font-family: $mono
+	font-weight: 700
+	font-size: clamp(2.6rem, 7vw, 4.5rem)
+	line-height: 0.9
+	color: $accent-blue
+
+.section-head__en
+	font-family: $mono
+	font-weight: 700
+	font-size: clamp(1.4rem, 4vw, 2.6rem)
+	line-height: 1.1
+	letter-spacing: 0.12em
+	color: $primary-navy
+	overflow-wrap: anywhere
+
+.site-top h2.section-head__ja
+	@include font-sansserif
+	margin: 4px 0 0
+	padding: 0
+	background: none
+	border: 0
+	border-radius: 0
+	box-shadow: none
+	text-align: left
+	font-size: clamp(0.95rem, 2vw, 1.1rem)
+	font-weight: 600
+	color: $medium-gray
+
+// --- 公式サイト一覧（番号付きのタイル） ---
+.site-top .official-links
+	width: min(90%, 1000px)
+	gap: 12px
+	counter-reset: official-link
+	h2.h2-a-link
+		grid-template-columns: auto minmax(0, 1fr) auto
+		min-height: 64px
+		padding: 16px 18px
+		font-size: clamp(0.95rem, 1.8vw, 1.05rem)
+		counter-increment: official-link
+		transition: background-color 160ms $ease-out, border-color 160ms $ease-out
+		&::before
+			content: counter(official-link, decimal-leading-zero)
+			font-family: $mono
+			font-size: 0.8rem
+			color: $medium-gray
+
+// --- 活動履歴 ---
+.site-top .block-scroll
+	width: min(90%, 1000px)
+	max-height: min(75svh, 760px)
+	.scroll-content
+		max-height: min(75svh, 760px)
+
+.activity-meta
+	grid-column: 1 / -1
+	display: flex
+	flex-wrap: wrap
+	align-items: center
+	gap: 6px 8px
+	margin: 0 0 10px
+	font-size: 0.8rem
+	time
+		margin-right: 4px
+		font-family: $mono
+		font-weight: 700
+		letter-spacing: 0.06em
+		color: $accent-blue
+
+.activity-tag
+	display: inline-block
+	padding: 2px 8px
+	border: 1px solid $border-gray
+	border-radius: 2px
+	background: $light-gray
+	color: $medium-gray
+	font-size: 0.75rem
+	line-height: 1.6
+
+.activity-media
+	overflow: hidden
+	img
+		transition: transform 400ms $ease-out
+
+@media (hover: hover) and (pointer: fine)
+	.list1:hover .activity-media img
+		transform: scale(1.03)
+
+// --- スクロール連動の出現（reveal.js が html.reveal-ready を付けたときだけ隠す） ---
+@media (prefers-reduced-motion: no-preference)
+	.reveal-ready [data-reveal]
+		transition: opacity 600ms $ease-out, transform 600ms $ease-out
+		&:not(.is-visible)
+			opacity: 0
+			transform: translateY(16px)
+
+// --- ページ内ナビ（広い画面だけ右端に固定） ---
+.section-nav
+	display: none
+	@media screen and (min-width: $responsive-midiumsize + 1)
+		display: block
+		position: fixed
+		top: 50%
+		right: 16px
+		z-index: 900
+		transform: translateY(-50%)
+	ol
+		display: flex
+		flex-direction: column
+		gap: 2px
+		margin: 0
+		padding: 4px
+		list-style: none
+		background: rgba($pure-white, 0.85)
+		border: 1px solid $border-gray
+		border-radius: 4px
+
+.section-nav a
+	display: flex
+	align-items: center
+	justify-content: flex-end
+	gap: 8px
+	min-width: 44px
+	min-height: 44px
+	padding: 4px 8px
+	font-family: $mono
+	font-size: 0.72rem
+	letter-spacing: 0.12em
+	color: $medium-gray
+	text-decoration: none
+	transition: color 160ms $ease-out
+	&::after
+		content: ""
+		width: 18px
+		height: 2px
+		background: $border-gray
+		transform-origin: right
+		transition: transform 200ms $ease-out, background-color 200ms $ease-out
+	&[aria-current]
+		color: $accent-blue
+		&::after
+			background: $accent-blue
+			transform: scaleX(1.6)
+	position: relative
+	span[lang]
+		position: absolute
+		right: calc(100% + 6px)
+		padding: 2px 8px
+		background: $pure-white
+		border: 1px solid $border-gray
+		border-radius: 2px
+		white-space: nowrap
+		pointer-events: none
+		opacity: 0
+		transform: translateX(4px)
+		transition: opacity 160ms $ease-out, transform 160ms $ease-out
+	&:is(:hover, :focus-visible) span[lang]
+		opacity: 1
+		transform: none

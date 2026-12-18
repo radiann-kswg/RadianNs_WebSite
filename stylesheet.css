@@ -2805,4 +2805,474 @@ code {
   border: 1px solid #bed2dd;
   border-radius: 4px;
   color: #244766;
+}
+
+html:has(body.site-top) {
+  scroll-padding-top: 72px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(body.site-top) {
+    scroll-behavior: smooth;
+  }
+}
+
+body.site-top {
+  overflow-x: clip;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  min-height: calc(100svh - 66px);
+  padding: clamp(32px, 6vw, 80px) clamp(20px, 6vw, 96px);
+  overflow: hidden;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.94) 0 44%, rgba(255, 255, 255, 0.5) 44% 100%);
+  border-bottom: 1px solid #bed2dd;
+}
+@media screen and (min-width: 897px) {
+  .hero {
+    padding-right: calc(clamp(20px, 6vw, 96px) + 56px);
+  }
+}
+@media screen and (max-width: 896px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    padding: 24px 20px 40px;
+    gap: 28px;
+  }
+}
+
+.hero__visual {
+  position: relative;
+  grid-row: 1;
+  grid-column: 2;
+  aspect-ratio: 4/3;
+  isolation: isolate;
+}
+@media screen and (max-width: 896px) {
+  .hero__visual {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+.hero__numeral {
+  position: absolute;
+  right: -4%;
+  bottom: -14%;
+  z-index: -1;
+  font-family: ui-monospace, "Cascadia Code", Consolas, Meiryo, monospace;
+  font-weight: 700;
+  font-size: clamp(7rem, 22vw, 19rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(0, 103, 123, 0.28);
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+
+.hero__layer {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #bed2dd;
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(20, 47, 70, 0.12);
+}
+.hero__layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.hero__layer--back {
+  inset: 0 40% 56% 0;
+  rotate: -4deg;
+}
+@media screen and (max-width: 480px) {
+  .hero__layer--back {
+    display: none;
+  }
+}
+
+.hero__layer--mid {
+  inset: 58% 0 0 46%;
+  rotate: 3deg;
+}
+@media screen and (max-width: 480px) {
+  .hero__layer--mid {
+    display: none;
+  }
+}
+
+.hero__layer--front {
+  inset: 10% 8% 8% 10%;
+  z-index: 1;
+}
+.hero__layer--front img {
+  -o-object-position: 30% 40%;
+     object-position: 30% 40%;
+}
+@media screen and (max-width: 480px) {
+  .hero__layer--front {
+    inset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__layer {
+    animation: hero-layer-in 900ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .hero__layer--front {
+    animation-delay: 60ms;
+  }
+  .hero__layer--mid {
+    animation-delay: 160ms;
+  }
+}
+@keyframes hero-layer-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+.hero__copy {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+  z-index: 2;
+  min-width: 0;
+}
+@media screen and (max-width: 896px) {
+  .hero__copy {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-family: ui-monospace, "Cascadia Code", Consolas, Meiryo, monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #00677b;
+}
+.hero__eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: #00677b;
+}
+
+.hero h1 {
+  text-align: left;
+  padding: 0 0 18px;
+  margin: 0 0 20px;
+  font-size: clamp(1.6rem, 3.6vw, 3rem);
+  line-height: 1.3;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.hero h1::after {
+  left: 0;
+  bottom: 0;
+  transform: none;
+  width: 72px;
+  height: 3px;
+}
+
+.hero__lead {
+  max-width: 34em;
+  margin: 0 0 28px;
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  line-height: 1.9;
+  color: #506677;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+
+.hero__action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid #00677b;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #00677b;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1), color 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.hero__action:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero__action:hover {
+    background: rgba(0, 103, 123, 0.08);
+  }
+}
+.hero__action--primary {
+  background: #00677b;
+  color: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero__action--primary:hover {
+    background: #2057a1;
+    border-color: #2057a1;
+  }
+}
+
+.hero__index {
+  position: absolute;
+  left: clamp(20px, 6vw, 96px);
+  bottom: 20px;
+  margin: 0;
+  font-family: ui-monospace, "Cascadia Code", Consolas, Meiryo, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: #506677;
+}
+.hero__index span {
+  color: #00677b;
+}
+@media screen and (max-width: 896px) {
+  .hero__index {
+    display: none;
+  }
+}
+
+.site-section {
+  padding: clamp(48px, 8vw, 96px) 0 0;
+}
+
+.section-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  -moz-column-gap: clamp(12px, 2vw, 24px);
+       column-gap: clamp(12px, 2vw, 24px);
+  width: min(90%, 1000px);
+  margin: 0 auto clamp(24px, 4vw, 40px);
+  padding-bottom: 14px;
+  border-bottom: 1px solid #bed2dd;
+}
+.section-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 72px;
+  height: 3px;
+  background: #00677b;
+}
+.contact-container .section-head {
+  width: 100%;
+}
+
+.section-head__num {
+  grid-row: 1/span 2;
+  font-family: ui-monospace, "Cascadia Code", Consolas, Meiryo, monospace;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+  line-height: 0.9;
+  color: #00677b;
+}
+
+.section-head__en {
+  font-family: ui-monospace, "Cascadia Code", Consolas, Meiryo, monospace;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: 0.12em;
+  color: #142f46;
+  overflow-wrap: anywhere;
+}
+
+.site-top h2.section-head__ja {
+  font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  margin: 4px 0 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  font-weight: 600;
+  color: #506677;
+}
+
+.site-top .official-links {
+  width: min(90%, 1000px);
+  gap: 12px;
+  counter-reset: official-link;
+}
+.site-top .official-links h2.h2-a-link {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 64px;
+  padding: 16px 18px;
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+  counter-increment: official-link;
+  transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.site-top .official-links h2.h2-a-link::before {
+  content: counter(official-link, decimal-leading-zero);
+  font-family: ui-monospace, "Cascadia Code", Consolas, Meiryo, monospace;
+  font-size: 0.8rem;
+  color: #506677;
+}
+
+.site-top .block-scroll {
+  width: min(90%, 1000px);
+  max-height: min(75svh, 760px);
+}
+.site-top .block-scroll .scroll-content {
+  max-height: min(75svh, 760px);
+}
+
+.activity-meta {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+}
+.activity-meta time {
+  margin-right: 4px;
+  font-family: ui-monospace, "Cascadia Code", Consolas, Meiryo, monospace;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #00677b;
+}
+
+.activity-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid #bed2dd;
+  border-radius: 2px;
+  background: #f0f6f9;
+  color: #506677;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.activity-media {
+  overflow: hidden;
+}
+.activity-media img {
+  transition: transform 400ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .list1:hover .activity-media img {
+    transform: scale(1.03);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] {
+    transition: opacity 600ms cubic-bezier(0.23, 1, 0.32, 1), transform 600ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .reveal-ready [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.section-nav {
+  display: none;
+}
+@media screen and (min-width: 897px) {
+  .section-nav {
+    display: block;
+    position: fixed;
+    top: 50%;
+    right: 16px;
+    z-index: 900;
+    transform: translateY(-50%);
+  }
+}
+.section-nav ol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #bed2dd;
+  border-radius: 4px;
+}
+
+.section-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 8px;
+  font-family: ui-monospace, "Cascadia Code", Consolas, Meiryo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: #506677;
+  text-decoration: none;
+  transition: color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.section-nav a::after {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: #bed2dd;
+  transform-origin: right;
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.section-nav a[aria-current] {
+  color: #00677b;
+}
+.section-nav a[aria-current]::after {
+  background: #00677b;
+  transform: scaleX(1.6);
+}
+.section-nav a {
+  position: relative;
+}
+.section-nav a span[lang] {
+  position: absolute;
+  right: calc(100% + 6px);
+  padding: 2px 8px;
+  background: #ffffff;
+  border: 1px solid #bed2dd;
+  border-radius: 2px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(4px);
+  transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.section-nav a:is(:hover, :focus-visible) span[lang] {
+  opacity: 1;
+  transform: none;
 }/*# sourceMappingURL=stylesheet.css.map */
