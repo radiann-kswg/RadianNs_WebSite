@@ -13,15 +13,17 @@
 
 	<!-- スタイルシート -->
 	<link rel="stylesheet" href="/stylesheet.css" />
-	<link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css" crossorigin="anonymous" />
+	<!-- CDN の資産は版を固定し、integrity で中身を照合する。版を上げるときはハッシュも取り直す -->
+	<link rel="stylesheet" href="https://unpkg.com/ress@6.0.0/dist/ress.min.css" integrity="sha384-nQ4jl4rFPx2U+oeUNy7QSq0bhVJaOyW4kBJJs7Z1aTJ5pOpkcx7OEeFw4btXmR6Q" crossorigin="anonymous" />
 
 	<!-- JavaScript -->
-	<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js" integrity="sha384-W/1Fp/LgAYO/oTn9Gs+PbeWuMuq1eQCnUMPCeg8POmMYchhzxctjEqtbiCIxDOON" crossorigin="anonymous"></script>
 	<script>
 		// Vue.jsのフォールバック読み込み（document.writeを避ける）
 		if (!window.Vue) {
 			const script = document.createElement("script");
 			script.src = "https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js";
+			script.integrity = "sha384-W/1Fp/LgAYO/oTn9Gs+PbeWuMuq1eQCnUMPCeg8POmMYchhzxctjEqtbiCIxDOON";
 			script.crossOrigin = "anonymous";
 			document.head.appendChild(script);
 		}
