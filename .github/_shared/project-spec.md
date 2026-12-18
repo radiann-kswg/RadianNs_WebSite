@@ -217,6 +217,7 @@ const componentName = {
 3. `develop` への push（または手動実行）で `.github/workflows/static.yml` がデプロイする
 4. ワークフローは `build`（アーティファクト作成）と `deploy`（公開）の 2 ジョブ構成。1 ジョブにまとめるとアップロード直後のアーティファクト一覧取得が間に合わず失敗することがあるため、分けたままにする
 5. 公開対象はリポジトリ直下一式。`actions/upload-pages-artifact` が `.git`・`.github` とドットで始まるファイル・フォルダを除外する
+6. `build` ジョブは、HTML 内の自サイトの CSS / JS の URL（`/stylesheet.css`、`/src/*.js`）に `?v=<コミットの短縮ハッシュ>` を付けてから公開する。HTML より CSS / JS のキャッシュが長く、付けないとデプロイ直後に新しい HTML へ古い CSS が当たるため。リポジトリ内の HTML には付けない
 
 ### 自動ビルド
 

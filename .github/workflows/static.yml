@@ -35,6 +35,14 @@ jobs:
           persist-credentials: false
       - name: Setup Pages
         uses: actions/configure-pages@v6
+      # 自サイトの CSS / JS の URL にコミットの短縮ハッシュを付ける。
+      # HTML は 10 分、CSS / JS は 4 時間キャッシュされるため、付けないと
+      # デプロイ直後に「新しい HTML に古い CSS」が当たって表示が崩れる（2026-12-18）。
+      - name: Stamp asset URLs with the commit hash
+        run: |
+          find . -name '*.html' -not -path './.*' -print0 |
+            xargs -0 sed -i -E "s#(href|src)=\"(/[^/\"?][^\"?]*\.(css|js))\"#\1=\"\2?v=${GITHUB_SHA::8}\"#g"
+          grep -q "stylesheet.css?v=${GITHUB_SHA::8}" index.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
