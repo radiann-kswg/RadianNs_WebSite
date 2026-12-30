@@ -166,6 +166,31 @@
 				</div>
 				<h2>2026年</h2>
 				<div class="list0">
+					<list-comp date="2026" tags="自作CPU,設計" wide-style id="numhwcp8x2">
+						<template #title>ブロックで計算式を組むCPU<br />「NumHwCP8x2」の設計を公開</template>
+						<template #images>
+							<a href="https://github.com/radiann-kswg/NumberHardwareCalculateProcessor"><img alt="3と5を分配器で加算器と乗算器に送り、和の8と積の15を表示する配置" src="/img/engineering/numhwcp8x2-processor.webp" loading="lazy" /></a>
+							<a href="https://github.com/radiann-kswg/NumberHardwareCalculateStructure"><img alt="100と50を加算すると8ビットの範囲を超えて-106になり、OVが点灯することを示す図" src="/img/engineering/numhwcp8x2-structure.webp" loading="lazy" /></a>
+							<a href="https://github.com/radiann-kswg/NumberDisplay8x2_for-GFX-and-LVGL"><img alt="整数と浮動小数点数の値、十六進のビット列、状態を示す表示器の画面例" src="/img/engineering/numhwcp8x2-display.webp" loading="lazy" /></a>
+						</template>
+						<p>ブロックの位置と向きが計算式になる、ハードウェアブループリント型の計算機の設計です。本体の「NumberHardwareCalculateProcessor」、ブロック単体を定義する「NumberHardwareCalculateStructure」、数値の表示器「NumberDisplay8x2_for-GFX-and-LVGL」の3リポジトリを公開しました。</p>
+						<p>現在は論理モデルと表示器の段階で、物理接点と演算回路は審査前、実機での動作は未検証です。</p>
+						<a class="a-link" href="https://github.com/radiann-kswg/NumberHardwareCalculateProcessor">本体「NumberHardwareCalculateProcessor」</a>
+						<a class="a-link" href="https://github.com/radiann-kswg/NumberHardwareCalculateStructure">演算ブロック「NumberHardwareCalculateStructure」</a>
+						<a class="a-link" href="https://github.com/radiann-kswg/NumberDisplay8x2_for-GFX-and-LVGL">表示器「NumberDisplay8x2_for-GFX-and-LVGL」</a>
+					</list-comp>
+					<list-comp date="2026" tags="電子工作,資料集" wide-style id="tesla-mh-series">
+						<template #title>TESLA製MHシリーズのICの資料を公開<br />「TeslaMHSeriesCollection」<br />「TeslaMHSeriesStructure」</template>
+						<template #images>
+							<a href="https://github.com/radiann-kswg/TeslaMHSeriesCollection"><img alt="MHシリーズの型番ひとつから、型番一覧・番号別索引・対応表・資料・回路へたどれることを示した図" src="/img/engineering/tesla-mh-series-collection.webp" loading="lazy" /></a>
+							<a href="https://github.com/radiann-kswg/TeslaMHSeriesStructure"><img alt="型番のページから、出力段の回路とゲートの端子配置へ分かれる資料の構成図" src="/img/engineering/tesla-mh-series-structure.webp" loading="lazy" /></a>
+						</template>
+						<p>チェコスロバキアのTESLA製MHシリーズを、刻印の型番とロジック番号の両方から引ける資料集と、出力段の回路やゲートの端子配置を読む回路構造の資料です。</p>
+						<p>計画品や調査候補も含みます。ラストラステクニカ・インストゥルメントでは、関連資料として案内しています。</p>
+						<a class="a-link" href="https://github.com/radiann-kswg/TeslaMHSeriesCollection">MHシリーズのIC資料集「TeslaMHSeriesCollection」</a>
+						<a class="a-link" href="https://github.com/radiann-kswg/TeslaMHSeriesStructure">MHシリーズの回路構造「TeslaMHSeriesStructure」</a>
+						<a class="a-link" href="https://lustrous-tech.radiann6631.net/">製品サイト「ラストラステクニカ・インストゥルメント」</a>
+					</list-comp>
 					<list-comp date="2026" tags="電子工作,設計" wide-style id="nixie-driver-7x-in12">
 						<template #title>ニキシー管7桁の駆動基板を公開<br />「NixieDriver7xIN12」</template>
 						<template #images>
@@ -176,6 +201,17 @@
 						<p>ニキシー管IN-12Bを7本並べ、BCDと桁選択で時分割表示するモジュール「ND712」シリーズの設計データです。初代のMk.00とMk.01の駆動基板、それぞれの電源基板をKiCadで開けます。駆動ICはK155ID1かSN74141Nを使う設計で、ESP32用のArduinoスケッチも収録しています。</p>
 						<p>動画と写真はMk.00の実機、基板の図はMk.01の設計データです。高電圧を扱う回路で、Mk.00は記録用、Mk.01は実機検証前の設計です。どちらも発注・通電用の確定版ではありません。</p>
 						<a class="a-link" href="https://github.com/radiann-kswg/NixieDriver7xIN12">ニキシー管ドライバ「NixieDriver7xIN12」</a>
+					</list-comp>
+					<list-comp date="2026" tags="AI,モデリング" wide-style id="7274-automaton-ai-modeling">
+						<template #title>7274オートマトンのメカデザインを<br />AIモデリングで開始</template>
+						<template #images>
+							<img alt="7274IS00「ノアンド」のメカデザイン。人型の標準形態と、球状のコアに畳んだ形態を並べた設定画" src="/img/engineering/7274-is00-transformation.webp" loading="lazy" />
+							<img alt="7274IS00「ノアンド」の装甲形態。四本脚の台座に機器を載せたメカの設定画" src="/img/engineering/7274-is00-armored.webp" loading="lazy" />
+						</template>
+						<p>「7274オートマトン」のメカデザインを、AIモデリングで始めました。</p>
+						<p>「7274オートマトン」とは当サークル創作作品「アンオースドロジカ」に登場し、汎用素子で駆動する工業量産用自律人形のことで、現実世界に登場する汎用IC部品がモチーフとなっています。</p>
+						<p>当サークルの「ヒューマノイド」をテーマにした創作作品「ナンバーテールズ」とは少しコンセプトや設計思想・情勢設定が異なるようで……？</p>
+						<a class="a-link" href="https://database.numbertales-radiann.net/pages/characters.html?c=UnauthedLogica/Mobs7274">「7274オートマトン」の創作DB</a>
 					</list-comp>
 					<list-comp date="2026" tags="電子工作,資料集" wide-style id="k155-series">
 						<template #title>キリル型番のICの資料を公開<br />「K155SeriesCollection」<br />「K155SeriesStructure」</template>
@@ -364,7 +400,7 @@
 				</div>
 				<h2>2025年</h2>
 				<div class="list0">
-					<list-comp date="2025" tags="イベント,運命線探偵78" wide-style>
+					<list-comp date="2025-11-29" tags="イベント,運命線探偵78" wide-style>
 						<template #title>「みすけっと2025」サークル参加！</template>
 						<template #images><img alt="みすけっと2025の百花繚乱研究所のお品書き" src="/img/creators-ivent/missket2025.png" /></template>
 						<p>オンライン即売会に百花繚乱研究所として参加しました。「ナンバーテールズ」のグッズや、「運命線探偵78」の公式タロットカードなどの制作進捗をオンラインで頒布・限定公開しました。</p>
@@ -382,12 +418,12 @@
 						<p>タロットカード78枚を題材にした一次創作を始動しました。2025年秋には「愚者」や「魔術師」などのキャラクターを描いたカードと、裏面のデザインを進捗第1弾として頒布しました。</p>
 						<a class="a-link" href="https://www.fateline-investigator78.com/news/official-tarot_recruitment.html">タロットカード制作メンバー募集情報</a>
 					</list-comp>
-					<list-comp date="2025" tags="ナンバーテールズ,記念" wide-style>
+					<list-comp date="2025-04-08" tags="ナンバーテールズ,記念" wide-style>
 						<template #title>「ナンバーテールズ」制作４周年！</template>
 						<template #images><img alt="ナンバーテールズの「4(モチ)」を描いた制作4周年の記念イラスト" src="/img/news_special/numbertales/aniv_4th.png" /></template>
 						<p>数字をモチーフにしたキャラクターシリーズ「ナンバーテールズ」の制作が4周年を迎えました。節目に合わせて、「4」をモチーフにしたキャラクター「4(モチ)」の記念イラストを制作しました。</p>
 					</list-comp>
-					<list-comp date="2025" tags="ゲームジャム" wide-style>
+					<list-comp date="2025-01-26" tags="ゲームジャム" wide-style>
 						<template #title>「Bubble Crab」制作に参加！</template><template #images><img alt="海中でカニが泡を渡る「Bubble Crab」のプレイ画面" src="/img/creators-ivent/ggj2025.png" /></template>
 						<p>Global Game Jam 2025の瀬戸内会場で制作に参加しました。海底にいるカニを左右に動かし、立ちのぼる泡に次々と飛び乗って海面を目指すジャンプアクションです。</p>
 						<a class="a-link" href="https://unityroom.com/games/bubblecrab">unityroom</a>
@@ -408,7 +444,7 @@
 				</div>
 				<h2>2023年</h2>
 				<div class="list0">
-					<list-comp date="2023" tags="イベント,ナンバーテールズ" wide-style>
+					<list-comp date="2023-12-31" tags="イベント,ナンバーテールズ" wide-style>
 						<template #title>「コミックマーケット103」参戦！</template><template #images><img alt="冊子やグッズを並べたコミックマーケット103のサークルスペース" src="/img/creators-ivent/c103.JPG" /></template>
 						<p>コミックマーケット103に百花繚乱研究所として参加しました。当日のスペースでは「ナンバーテールズ」のキャラクターの冊子やキーホルダーなどのグッズを頒布しました。</p>
 					</list-comp>
@@ -429,12 +465,12 @@
 						<a class="a-link" href="https://unityroom.com/games/saikyogamejam2023c">unityroom</a>
 						<a class="a-link" href="https://www.e-topia-kagawa.jp/lecture/saikyo_game_jam_2023/">最強ゲームジャム2023(香川)</a>
 					</list-comp>
-					<list-comp date="2023" tags="ナンバーテールズ,記念" wide-style>
+					<list-comp date="2023-04-08" tags="ナンバーテールズ,記念" wide-style>
 						<template #title>「ナンバーテールズ」制作２周年！</template><template #images><img alt="ナンバーテールズの「2(ツグ)」と「バイナ」を描いた2周年記念イラスト" src="/img/news_special/numbertales/aniv_2nd.png" /></template>
 						<p>数字をモチーフにしたキャラクターシリーズ「ナンバーテールズ」の制作が2周年を迎えました。記念として、「2」をモチーフにしたキャラクター「2(ツグ)」と「バイナ」の記念イラストを制作しました。</p>
 						<a class="a-link" href="https://www.pixiv.net/artworks/106943484">pixiv</a>
 					</list-comp>
-					<list-comp date="2023" tags="ゲームジャム" wide-style>
+					<list-comp date="2023-01-27" tags="ゲームジャム" wide-style>
 						<template #title>「Monkey-to-Human」制作に参加！</template>
 						<template #images><img alt="サルとバナナが盤面に並ぶ2D版のプレイ画面" src="/img/creators-ivent/ggj2023.png" /></template>
 						<p>Global Game Jam 2023の瀬戸内会場で制作に参加しました。サルが食料を補給しながら文明の発達に関わるアイテムを集め、人間への進化を目指すゲームです。さらに限界まで進化すると…？</p>
@@ -450,12 +486,12 @@
 						<a class="a-link" href="https://showxguys.org/">SXG公式ページ</a>
 						<a-links-sxg2022></a-links-sxg2022>
 					</list-comp>
-					<list-comp tags="ナンバーテールズ,公式サイト" wide-style>
+					<list-comp date="2022" tags="ナンバーテールズ,公式サイト" wide-style>
 						<template #title>「ナンバーテールズ」<br />公式サイト公開！</template>
 						<template #images><a href="https://www.numbertales-radiann.com/"><img alt="ナンバーテールズ公式サイトの紹介画像" src="/img/news_contents/numbertales/pr_officialSite-NTs.png" /></a></template>
 						<p>1から99までの数字をキャラクターにする企画を、公式サイトにまとめました。数字を取り入れた衣装や尻尾のデザイン、人型とコアフォルダの2つの形態を紹介しています。</p>
 					</list-comp>
-					<list-comp date="2021" tags="ゲームジャム" wide-style>
+					<list-comp date="2021-09-26" tags="ゲームジャム" wide-style>
 						<template #title>「孤高の剣聖」制作に参加！</template><template #images><img alt="一騎打ちに挑む「孤高の剣聖」のタイトル画面" src="/img/creators-ivent/gjtakahashi2021.png" /></template>
 						<p>2021年のゲームジャム高梁にプログラマーとして参加しました。相手の動きや周囲の物音・気配を手がかりに、一騎打ちで刀を振るう一瞬を見極める2Dワンボタンアクションです。</p>
 						<a class="a-link" href="https://unityroom.com/games/kokounokensei">unityroom</a>
