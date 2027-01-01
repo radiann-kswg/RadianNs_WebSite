@@ -166,6 +166,30 @@
 				</div>
 				<h2>2027年</h2>
 				<div class="list0">
+					<list-comp date="2027" tags="自作CPU,設計" wide-style id="lustrous-signal">
+						<template #title>自作CPU「7400sCCP16」を<br />「LustrousSignal」として独自CPU化</template>
+						<template #images><a href="https://github.com/radiann-kswg/LustrousSignalProcessor"><img alt="LustrousSignalの全体図。1÷3を、アナログ層は3桁、十進8桁の専用部は8桁で答える" src="/img/engineering/lustrous-signal.webp" loading="lazy" /></a></template>
+						<p>16ビットCPU「7400sCCP16」の計画を7400シリーズから切り離し、独自の計算機「LustrousSignal」として開発することにしました。集めた7400シリーズのICを動かす役割は、8ビットCPU「7400sCCP8」が受け持ちます。</p>
+						<p>LustrousSignalは、同じ式を2通りに計算します。アナログ層は連続した電圧で素早く解き、デジタル層は8桁の数と分数で正確に数えます。2つの答えの差を、ニキシー管で見比べられる計算機を目指しています。今は構想の段階で、回路と部品は決まっていません。</p>
+						<a class="a-link" href="https://github.com/radiann-kswg/LustrousSignalProcessor">「LustrousSignalProcessor」リポジトリ(CC BY-NC 4.0)</a>
+						<a class="a-link" href="https://github.com/radiann-kswg/LustrousSignalProcessor/blob/main/docs/concept/LustrousSignal_concept.md">LustrousSignalの構想書</a>
+						<a class="a-link" href="https://github.com/radiann-kswg/7400SeriesProcessor">自作CPU「7400sCCP8」リポジトリ</a>
+					</list-comp>
+					<list-comp date="2027" tags="電子工作,資料集" wide-style id="memory-analog-k1802">
+						<template #title>記憶器・アナログ・К1802系の<br />ICの資料を公開</template>
+						<template #images>
+							<a href="https://github.com/radiann-kswg/MemoryDIPSeriesCollection"><img alt="記憶器の型番ひとつから、型番一覧・外形の照合手順・資料の記録・構造資料へたどれることを示した図" src="/img/engineering/memory-dip-series.webp" loading="lazy" /></a>
+							<a href="https://github.com/radiann-kswg/MCPAndAnalogDIPSeriesCollection"><img alt="計装アンプやA/D・D/Aコンバータなどの分類を、信号の流れに置いた図" src="/img/engineering/analog-dip-series.webp" loading="lazy" /></a>
+							<a href="https://github.com/radiann-kswg/K1802SeriesCollection"><img alt="КР1802ВР2を例に、К1802系の型番の区切り方と西側の比較先を示した図" src="/img/engineering/k1802-series.webp" loading="lazy" /></a>
+						</template>
+						<p>SRAMやEPROMなどの記憶器、A/D・D/Aコンバータなどのアナログ信号用、旧ソ連のК1802系の演算用ICについて、型番の台帳と内部構造の資料を公開しました。記憶器の9型番は「VariousDIPSeriesCollection」から移しています。</p>
+						<p>どれも最初の版で、内部構造の資料は見本の頁が中心です。К1802系は西側の型番との対応が一部未確認です。IC図鑑では記憶器とアナログの型番も探せます。また、レアリティに、誰も入手できない廃盤を示す「Archived(XU)」の区分を加えました。</p>
+						<a class="a-link" href="https://github.com/radiann-kswg/MemoryDIPSeriesCollection">記憶器の台帳「MemoryDIPSeriesCollection」</a>
+						<a class="a-link" href="https://github.com/radiann-kswg/MCPAndAnalogDIPSeriesCollection">アナログ信号用の台帳「MCPAndAnalogDIPSeriesCollection」</a>
+						<a class="a-link" href="https://github.com/radiann-kswg/K1802SeriesCollection">К1802系の台帳「K1802SeriesCollection」</a>
+						<a class="a-link" href="https://lustrous-tech.radiann6631.net/">製品サイト「ラストラステクニカ・インストゥルメント」</a>
+						<a class="a-link" href="https://lustrous-tech.radiann6631.net/ic/?series=Memory">IC図鑑(記憶器)</a>
+					</list-comp>
 					<list-comp date="2027" tags="アンオースドロジカ,公式サイト" wide-style id="unauthedlogica-site">
 						<template #title>「アンオースドロジカ」<br />公式サイト公開！</template>
 						<template #images>
@@ -216,7 +240,7 @@
 						<p>動画と写真はMk.00の実機、基板の図はMk.01の設計データです。高電圧を扱う回路で、Mk.00は記録用、Mk.01は実機検証前の設計です。どちらも発注・通電用の確定版ではありません。</p>
 						<a class="a-link" href="https://github.com/radiann-kswg/NixieDriver7xIN12">ニキシー管ドライバ「NixieDriver7xIN12」</a>
 					</list-comp>
-					<list-comp date="2026" tags="AI,モデリング" wide-style id="7274-automaton-ai-modeling">
+					<list-comp date="2026-12-26" tags="AI,モデリング" wide-style id="7274-automaton-ai-modeling">
 						<template #title>7274オートマトンのメカデザインを<br />AIモデリングで開始</template>
 						<template #images>
 							<img alt="7274IS00「ノアンド」のメカデザイン。人型の標準形態と、球状のコアに畳んだ形態を並べた設定画" src="/img/engineering/7274-is00-transformation.webp" loading="lazy" />
